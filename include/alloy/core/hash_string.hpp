@@ -2,8 +2,11 @@
 
 #include "alloy/core/hash.hpp"
 
+#include <cstddef>
+#include <cstdint>
 #include <string>
 #include <string_view>
+#include <type_traits>
 
 namespace alloy {
 namespace hashing {
@@ -39,5 +42,4 @@ struct hash<std::basic_string_view<Char>> {
 
 template<typename Char, typename Alloc>
 struct hash<std::basic_string<Char, std::char_traits<Char>, Alloc>> : hash<std::basic_string_view<Char>> {};
-
 } // namespace alloy

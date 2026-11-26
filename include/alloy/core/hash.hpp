@@ -1,5 +1,6 @@
 #pragma once
 
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <type_traits>
@@ -14,21 +15,21 @@ template<typename H>
 concept transparent = requires { typename H::is_transparent; };
 
 [[nodiscard]] constexpr auto mix64(uint64_t x) noexcept -> uint64_t {
-    x ^= x >> 30;
+    x ^= x >> 30ULL;
     x *= 0xbf58476d1ce4e5b9ULL;
-    x ^= x >> 27;
+    x ^= x >> 27ULL;
     x *= 0x94d049bb133111ebULL;
-    x ^= x >> 31;
+    x ^= x >> 31ULL;
 
     return x;
 }
 
 [[nodiscard]] constexpr auto mix32(uint32_t x) noexcept -> uint32_t {
-    x ^= x >> 16;
+    x ^= x >> 16U;
     x *= 0x7feb352dU;
-    x ^= x >> 15;
+    x ^= x >> 15U;
     x *= 0x846ca68bU;
-    x ^= x >> 16;
+    x ^= x >> 16U;
 
     return x;
 }
