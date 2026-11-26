@@ -75,7 +75,7 @@ struct hash<T> {
         if constexpr (sizeof(T) <= sizeof(size_t)) {
             return hashing::mix_hash(static_cast<size_t>(value));
         } else {
-            return static_cast<size_t>(mix64(static_cast<uint64_t>(value)));
+            return static_cast<size_t>(hashing::mix64(static_cast<uint64_t>(value)));
         }
     }
 };
